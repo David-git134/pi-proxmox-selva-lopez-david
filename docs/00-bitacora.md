@@ -48,5 +48,16 @@ commit dentro de su entrada de bitacora.
 - Incidencias y solucion o estado pendiente: En esta sesion no he tenido ninguna incidencia
 - Siguiente paso: Configuracion base del nodo para administrarlo y que sea seguro.
 
+## Sesiones (05 - 09) - 3/11/2026 - 01/12/2026
+ 
+- Objetivo: Configuracion base del nodo Proxmox para comprobar que tiene una base estable antes de crear las maquinas.
+- Acciones realizadas: He identificado el disco del nodo (sda de 80 GiB con LVM) y los almacenamientos local y local-lvm con lsblk, findmnt, pvs, vgs, lvs y pvesm status. He creado la carpeta /var/lib/pi-backups y la he registrado como almacenamiento de copias (copias-pi). He añadido un segundo disco virtual de 20 GiB (pve-datos.vdi) y he creado el almacenamiento copias-disco. He comparado las interfaces vmbr0 y vmbr1 con mi diseño de red. he realizado el ejercicio de acceso limitado con la cuenta alumno-lectura@pve y el rol AulaLectura y he hecho el reparto de recursos.
+- Decisiones y motivos: He usado una carpeta propia para las copias (copias-pi) en vez de local, y luego el disco nuevo (copias-disco), para separarlas del disco principal y he realizado el reparto de recursos segun el almacenamiento disponible y dejando margen.
+- Pruebas y resultados: Al reiniciar el nodo, pvesm status muestra local, local-lvm, copias-pi y copias-disco activos y sdb1 sigue montado en /mnt/pve/copias-disco. La red coincide con el diseño (vmbr0 10.0.2.15/24 con gateway 10.0.2.1 y vmbr1 192.168.56.5/24). apt update descarga de los repositorios. Con AulaLectura la cuenta puede consultar status pero no syslog, y al retirar el permiso ya no puede consultar nada.
+- Documentos o evidencias: [Instalacion de Proxmox](/docs/03-instalacion-proxmox.md)
+- Incidencias y solucion o estado pendiente: No ha habido niguna incidencia
+- Siguiente paso: Preparar la plantilla Linux.
+
+
 
 [Volver al indice](../README.md)
